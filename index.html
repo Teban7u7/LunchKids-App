@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥪</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LunchKids - ¡Comida Rica y Divertida!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="app">
+        <header class="glass-header">
+            <div class="logo">LunchKids 🥪</div>
+            <nav>
+                <button class="nav-btn active" id="menuBtn">Menú</button>
+                <button class="nav-btn" id="aboutBtn">Sobre Nosotros</button>
+                <button class="cart-btn" id="cartBtn">
+                    🛒 <span id="cartCount">0</span>
+                </button>
+            </nav>
+        </header>
+
+        <main>
+            <div id="homeView">
+                <section class="hero">
+                    <h1>¡La hora del recreo es mejor con LunchKids! 🍎</h1>
+                    <p>Elige tu lunch favorito y recíbelo calientito.</p>
+                </section>
+
+                <section class="menu-grid" id="menuContainer">
+                    <!-- Items will be injected here via JS -->
+                </section>
+            </div>
+
+            <div id="aboutView" class="hidden">
+                <div class="about-container">
+                    <section class="about-section">
+                        <div class="about-text">
+                            <h2>🌟 Nuestro Propósito</h2>
+                            <p>En LunchKids, nuestra misión es que cada recreo sea un momento mágico y saludable.
+                                Queremos que los niños disfruten de comida real, nutritiva y divertida, ayudándoles a
+                                crecer fuertes y felices.</p>
+                        </div>
+                        <img src="./assets/happy_kids.png" alt="Happy Kids" class="about-img float-animation">
+                    </section>
+
+                    <section class="about-section reverse">
+                        <div class="about-text">
+                            <h2>✅ Ventajas LunchKids</h2>
+                            <ul>
+                                <li>🥦 Ingredientes 100% frescos y seleccionados.</li>
+                                <li>👩‍🍳 Recetas balanceadas por nutricionistas.</li>
+                                <li>🏫 Entrega directa en el aula a la hora del lunch.</li>
+                            </ul>
+                        </div>
+                        <img src="./assets/fresh_ingredients.png" alt="Fresh Ingredients"
+                            class="about-img float-animation-delayed">
+                    </section>
+
+                    <section class="about-section">
+                        <div class="about-text highlight">
+                            <h2>📅 ¿Por qué planificar?</h2>
+                            <p>Olvídate de las carreras matutinas. Al planificar el lunch con anticipación:</p>
+                            <ul>
+                                <li>Ahorras tiempo valioso en las mañanas.</li>
+                                <li>Aseguras que tu hijo/a coma lo que le gusta.</li>
+                                <li>Evitas la comida rápida o poco saludable de último momento.</li>
+                            </ul>
+                        </div>
+                        <img src="./assets/planning_time.png" alt="Planning Time" class="about-img float-animation">
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <div class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h2>Tu Lonchera</h2>
+                <button class="close-cart" id="closeCart">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-msg">Tu lonchera está vacía ☹️</p>
+            </div>
+            <div class="cart-input-section">
+                <label>Datos del Estudiante</label>
+                <div class="input-group">
+                    <input type="text" id="childName" placeholder="Nombre" />
+                    <input type="text" id="childSurname" placeholder="Apellido" />
+                </div>
+                <div class="input-group" style="margin-top: 10px;">
+                    <input type="text" id="schoolGrade" placeholder="Grado/Curso (ej. 4to B)" />
+                </div>
+            </div>
+            <div class="cart-footer">
+                <p class="payment-info">
+                    💳 Aceptamos transferencias.<br>
+                    📅 <strong>Plan Semanal:</strong> Paga el 50% al planificar.
+                </p>
+                <div class="total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="checkout-btn">¡Pedir al WhatsApp! 📱</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden">
+        <span id="toastMsg">Mensaje</span>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>
